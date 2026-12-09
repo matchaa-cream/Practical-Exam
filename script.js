@@ -866,3 +866,57 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+// =====================================
+// DELETE ACCOUNT
+// =====================================
+
+const deleteAccountBtn = $("deleteAccountBtn");
+
+if (deleteAccountBtn) {
+
+    deleteAccountBtn.addEventListener("click", function () {
+
+        if (!currentUser) {
+            alert("No logged-in account found.");
+            return;
+        }
+
+        const confirmation = confirm(
+            "Are you sure you want to delete your CCSJDM account?\n\n" +
+            "Your account and enrollment information will be permanently deleted from this browser."
+        );
+
+        if (!confirmation) {
+            return;
+        }
+
+        const username = currentUser.username;
+
+        // Delete account from saved accounts
+        const accounts = getAccounts();
+
+        const updatedAccounts = accounts.filter(function (account) {
+            return account.username !== username;
+        });
+
+        saveAccounts(updatedAccounts);
+
+        // Delete enrollment information
+        localStorage.removeItem(
+            "ccsjdmEnrollment_" + username
+        );
+
+        // Clear current session
+        localStorage.removeItem("ccsjdmCurrentUser");
+
+        currentUser = null;
+
+        // Return to registration
+        showScreen(registerScreen);
+
+        alert("Your CCSJDM account has been deleted successfully.");
+
+    });
+
+}

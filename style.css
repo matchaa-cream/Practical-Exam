@@ -1122,3 +1122,40 @@ textarea {
     padding: 0;
     margin: 0;
 }
+
+/* DELETE ACCOUNT SECTION */
+
+.danger-zone {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(160, 100, 80, 0.3);
+}
+
+.danger-zone h3 {
+    color: #9b5145;
+    margin-bottom: 10px;
+}
+
+.danger-zone p {
+    color: #77786b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.delete-account-btn {
+    background: #a65348;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-account-btn:hover {
+    background: #803d34;
+    transform: translateY(-2px);
+}

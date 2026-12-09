@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCSJDM | Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- REGISTRATION -->
+<main id="registerScreen" class="auth-screen">
+    <section class="glass auth-card">
+        <div class="brand">
+            <img src="city college logo.png" alt="CCSJDM Logo">
+            <div>
+                <strong>CCSJDM</strong>
+                <small>City College of San Jose del Monte</small>
+            </div>
+        </div>
+
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1>Create Account</h1>
+        <p class="muted">Register to begin your enrollment.</p>
+
+        <form id="registerForm" class="form-stack">
+            <label>Full Name
+                <input id="regName" type="text" required>
+            </label>
+
+            <label>Email Address
+                <input id="regEmail" type="email" required>
+            </label>
+
+            <label>Username
+                <input id="regUsername" type="text" minlength="4" required>
+            </label>
+
+            <label>Password
+                <input id="regPassword" type="password" minlength="6" required>
+            </label>
+
+            <label>Confirm Password
+                <input id="regConfirm" type="password" required>
+            </label>
+
+            <button class="btn primary full" type="submit">Create Account</button>
+        </form>
+
+        <p class="switch-text">
+            Already registered?
+            <button type="button" class="text-button" id="showLogin">Log In</button>
+        </p>
+    </section>
+</main>
+
+<!-- LOGIN -->
+<main id="loginScreen" class="auth-screen hidden">
+    <section class="glass auth-card">
+        <div class="brand">
+            <img src="city college logo.png" alt="CCSJDM Logo">
+            <div>
+                <strong>CCSJDM</strong>
+                <small>City College of San Jose del Monte</small>
+            </div>
+        </div>
+
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1>Welcome Back</h1>
+        <p class="muted">Enter your account information.</p>
+
+        <form id="loginForm" class="form-stack">
+            <label>Username
+                <input id="loginUsername" type="text" required>
+            </label>
+
+            <label>Password
+                <input id="loginPassword" type="password" required>
+            </label>
+
+            <button class="btn primary full" type="submit">Log In</button>
+        </form>
+
+        <p class="switch-text">
+            No account yet?
+            <button type="button" class="text-button" id="showRegister">Register</button>
+        </p>
+    </section>
+</main>
+
+<!-- ENROLLMENT -->
+<main id="enrollmentScreen" class="hidden form-screen">
+
+    <header class="simple-header glass">
+        <div class="brand">
+            <img src="city college logo.png" alt="CCSJDM Logo">
+            <div>
+                <strong>CCSJDM</strong>
+                <small>Student Enrollment</small>
+            </div>
+        </div>
+        <button class="btn outline" id="enrollmentLogout" type="button">Log Out</button>
+    </header>
+
+    <div class="form-container">
+        <div class="page-heading">
+            <p class="eyebrow">APPLICATION FORM</p>
+            <h1>Student Enrollment</h1>
+            <p>Complete all required information carefully.</p>
+        </div>
+
+        <form id="enrollmentForm">
+
+            <section class="glass form-panel">
+                <h2>01. Personal Information</h2>
+
+                <div class="form-grid">
+                    <label>First Name
+                        <input name="firstName" required>
+                    </label>
+
+                    <label>Middle Name
+                        <input name="middleName">
+                    </label>
+
+                    <label>Last Name
+                        <input name="lastName" required>
+                    </label>
+                    
+                    <label>Date of Birth
+                        <input name="birthDate" type="date" required>
+                    </label>
+
+                    <label>Age
+                        <input name="age" type="number" min="10" max="100" required>
+                    </label>
+
+                    <label>Gender
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </label>
+
+                    <label>Civil Status
+                        <select name="civilStatus" required>
+                            <option value="">Select Status</option>
+                            <option>Single</option>
+                            <option>Married</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label>Citizenship
+                        <input name="citizenship" value="Filipino" required>
+                    </label>
+                </div>
+            </section>
+
+            <section class="glass form-panel">
+                <h2>02. Contact and Address</h2>
+
+                <div class="form-grid">
+                    <label>Email Address
+                        <input name="email" type="email" required>
+                    </label>
+
+                    <label>Mobile Number
+                        <input name="phone" type="tel" required>
+                    </label>
+
+                    <label class="wide">House Number / Street / Subdivision
+                        <input name="street" required>
+                    </label>
+
+                    <label>Barangay
+                        <input name="barangay" required>
+                    </label>
+
+                    <label>City / Municipality
+                        <input name="city" value="San Jose del Monte" required>
+                    </label>
+
+                    <label>Province
+                        <input name="province" value="Bulacan" required>
+                    </label>
+
+                    </label>
+                </div>
+            </section>
+
+            <section class="glass form-panel">
+                <h2>03. Parent / Guardian Information</h2>
+
+                <div class="form-grid">
+                    <label>Full Name
+                        <input name="guardianName" required>
+                    </label>
+
+                    <label>Relationship
+                        <input name="guardianRelationship" required>
+                    </label>
+
+                    <label>Contact Number
+                        <input name="guardianPhone" type="tel" required>
+                    </label>
+
+                    <label>Email Address
+                        <input name="guardianEmail" type="email">
+                    </label>
+                </div>
+            </section>
+
+            <section class="glass form-panel">
+                <h2>04. Emergency Contact</h2>
+
+                <div class="form-grid">
+                    <label>Full Name
+                        <input name="emergencyName" required>
+                    </label>
+
+                    <label>Relationship
+                        <input name="emergencyRelationship" required>
+                    </label>
+
+                    <label>Contact Number
+                        <input name="emergencyPhone" type="tel" required>
+                    </label>
+                </div>
+            </section>
+
+            <section class="glass form-panel">
+                <h2>05. Academic Information</h2>
+
+                <div class="form-grid">
+                    <label>Grade Level
+                        <select name="gradeLevel" required>
+                            <option value="">Select Grade</option>
+                            <option>Grade 11</option>
+                            <option>Grade 12</option>
+                        </select>
+                    </label>
+
+                    <label>Academic Year
+                        <input name="academicYear" placeholder="2026-2027" required>
+                    </label>
+
+                    <label class="wide">Last School Attended
+                        <input name="previousSchool" required>
+                    </label>
+
+                    <label>Last School Year
+                        <input name="lastSchoolYear" placeholder="2025-2026" required>
+                    </label>
+
+                    <label>LRN
+                        <input name="lrn" inputmode="numeric">
+                    </label>
+
+                    <label class="wide">Preferred Program
+                        <select name="program" id="programSelect" required>
+                            <option value="">Choose a Program</option>
+                            <option>ABM</option>
+                            <option>HUMMS</option>
+                            <option>A&D</option>
+                            <option>TVL-ICT</option>
+                            <option>BEN</option>
+                            <option>ASSH-COMM</option>
+                            <option>ASSH-SOC SCI</option>
+                            <option>TECHPRO-ICT</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="glass form-panel">
+                <h2>06. Document Checklist</h2>
+                <p class="muted">Select the documents you already have.</p>
+
+                <div class="checklist">
+                    <label><input type="checkbox" name="documents" value="Birth Certificate"> Birth Certificate</label>
+                    <label><input type="checkbox" name="documents" value="Report Card / Form 138"> Report Card / Form 138</label>
+                    <label><input type="checkbox" name="documents" value="Good Moral Certificate"> Good Moral Certificate</label>
+                    <label><input type="checkbox" name="documents" value="ID Pictures"> ID Pictures</label>
+                    <label><input type="checkbox" name="documents" value="Form 137"> Form 137</label>
+                    <label><input type="checkbox" name="documents" value="Other Supporting Documents"> Other Supporting Documents</label>
+                </div>
+
+                <label class="consent">
+                    <input type="checkbox" name="informationConfirmed" value="Yes" required>
+                    I confirm that the information I provided is accurate.
+                </label>
+            </section>
+
+            <div class="form-actions">
+                <button type="button" class="btn outline" id="backToRegister">Back</button>
+                <button type="submit" class="btn primary">Submit Enrollment</button>
+            </div>
+        </form>
+
+        <p class="muted center">Student Portal Demonstration Project</p>
+    </div>
+</main>
+
+<!-- MAIN PORTAL -->
+<div id="portalScreen" class="portal-shell hidden">
+
+    <aside class="sidebar glass" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="city college logo.png" alt="CCSJDM Logo">
+            <div>
+                <strong>CCSJDM</strong>
+                <small>STUDENT PORTAL</small>
+            </div>
+        </div>
+
+        <p class="sidebar-caption">MENU</p>
+
+        <nav class="side-nav">
+            <button class="side-link active" data-page="homePage">⌂ <span>Home</span></button>
+            <button class="side-link" data-page="aboutPage">▣ <span>About CCSJDM</span></button>
+            <button class="side-link" data-page="programsPage">▤ <span>Programs</span></button>
+            <button class="side-link" data-page="enrollmentPage">✎ <span>Enrollment</span></button>
+            <button class="side-link" data-page="accountPage">◎ <span>My Account</span></button>
+            <button class="side-link" data-page="contactPage">✉ <span>Contact</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <span class="user-avatar" id="sidebarInitial">S</span>
+                <div>
+                    <strong id="sidebarName">Student</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+            <button class="logout-button" id="logoutBtn">↪ Log Out</button>
+        </div>
+    </aside>
+
+    <div class="portal-main">
+        <header class="portal-topbar glass">
+            <button class="mobile-menu" id="menuToggle">☰</button>
+            <div>
+                <small>CITY COLLEGE OF SAN JOSE DEL MONTE</small>
+                <strong id="topbarPageTitle">Home</strong>
+            </div>
+            <span class="portal-label">● Student Portal</span>
+        </header>
+
+        <!-- HOME -->
+        <section class="portal-page home-page" id="homePage">
+            <div class="home-hero glass">
+                <div class="hero-copy">
+                    <p class="eyebrow">WELCOME TO CCSJDM</p>
+                    <h1>Your future<br><em>starts here.</em></h1>
+                    <p>Explore your next step at City College of San Jose del Monte.</p>
+                    <div class="hero-actions">
+                        <button class="btn primary" data-page="programsPage">Explore Programs</button>
+                        <button class="btn outline" data-page="aboutPage">About CCSJDM</button>
+                    </div>
+                </div>
+
+                <div class="hero-seal">
+                    <img src="city college logo.png" alt="CCSJDM Seal">
+                    <strong>CCSJDM</strong>
+                    <small>OFFICIAL STUDENT PORTAL PROJECT</small>
+                </div>
+            </div>
+
+            <div class="home-welcome-row glass">
+                <div>
+                    <p class="eyebrow">STUDENT SPACE</p>
+                    <h2 id="homeGreeting">Welcome to your portal.</h2>
+                    <p>Use the sidebar to explore your student account.</p>
+                </div>
+                <button class="btn primary" data-page="accountPage">View My Account</button>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="portal-page hidden" id="aboutPage">
+            <div class="page-heading">
+                <p class="eyebrow">GET TO KNOW US</p>
+                <h1>About CCSJDM</h1>
+                <p>Learn more about City College of San Jose del Monte.</p>
+            </div>
+
+            <div class="about-feature glass">
+                <div class="about-photo">
+                    <span>CCSJDM CAMPUS</span>
+                </div>
+                <div class="about-copy">
+                    <img class="about-logo" src="city college logo.png" alt="CCSJDM Logo">
+                    <h2>City College of San Jose del Monte</h2>
+                    <p>City College of San Jose del Monte is a local higher education institution in San Jose del Monte, Bulacan. It provides educational opportunities for students in the community.</p>
+                    <p>This student portal project presents college information, academic programs, and a sample student enrollment system.</p>
+                    <a class="btn primary" href="https://info.ccsjdm.com/" target="_blank" rel="noopener">Visit Official Website</a>
+                </div>
+            </div>
+
+            <div class="about-note">
+                <article class="glass">
+                    <span>01</span>
+                    <h3>Education</h3>
+                    <p>Learning opportunities for students.</p>
+                </article>
+                <article class="glass">
+                    <span>02</span>
+                    <h3>Community</h3>
+                    <p>Supporting learners in San Jose del Monte.</p>
+                </article>
+                <article class="glass">
+                    <span>03</span>
+                    <h3>Development</h3>
+                    <p>Preparing students for future opportunities.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PROGRAMS -->
+        <section class="portal-page hidden" id="programsPage">
+            <div class="page-heading">
+                <p class="eyebrow">ACADEMIC OFFERINGS</p>
+                <h1>Our Programs</h1>
+                <p>Explore the programs listed in this student portal.</p>
+            </div>
+
+            <div class="program-grid">
+                <article class="program-card glass"><span>01</span><h2>ABM</h2><p>Accountancy, Business and Management</p><button data-program="ABM">Choose Program →</button></article>
+                <article class="program-card glass"><span>02</span><h2>HUMMS</h2><p>Humanities and Social Sciences</p><button data-program="HUMMS">Choose Program →</button></article>
+                <article class="program-card glass"><span>03</span><h2>A&D</h2><p>Arts and Design</p><button data-program="A&D">Choose Program →</button></article>
+                <article class="program-card glass"><span>04</span><h2>TVL-ICT</h2><p>Technical-Vocational Livelihood, ICT</p><button data-program="TVL-ICT">Choose Program →</button></article>
+                <article class="program-card glass"><span>05</span><h2>BEN</h2><p>Program offering</p><button data-program="BEN">Choose Program →</button></article>
+                <article class="program-card glass"><span>06</span><h2>ASSH-COMM</h2><p>Communication</p><button data-program="ASSH-COMM">Choose Program →</button></article>
+                <article class="program-card glass"><span>07</span><h2>ASSH-SOC SCI</h2><p>Social Sciences</p><button data-program="ASSH-SOC SCI">Choose Program →</button></article>
+                <article class="program-card glass"><span>08</span><h2>TECHPRO-ICT</h2><p>Technical Professional, ICT</p><button data-program="TECHPRO-ICT">Choose Program →</button></article>
+            </div>
+            <p class="muted">Program descriptions and availability should be confirmed through official college announcements.</p>
+        </section>
+
+        <!-- ENROLLMENT DETAILS -->
+        <section class="portal-page hidden" id="enrollmentPage">
+            <div class="page-heading">
+                <p class="eyebrow">APPLICATION RECORD</p>
+                <h1>Enrollment Details</h1>
+                <p>Review your submitted enrollment information.</p>
+            </div>
+            <div class="glass details-panel" id="portalEnrollmentDetails">
+                No enrollment record yet.
+            </div>
+            <button class="btn primary" id="editEnrollmentBtn">Edit Enrollment Information</button>
+        </section>
+
+        <!-- ACCOUNT -->
+        <section class="portal-page hidden" id="accountPage">
+            <div class="page-heading">
+                <p class="eyebrow">YOUR PROFILE</p>
+                <h1>My Account</h1>
+            </div>
+
+            <div class="account-layout">
+                <div class="glass account-card">
+                    <span class="account-avatar" id="accountInitial">S</span>
+                    <h2 id="accountFullName">Student Name</h2>
+                    <p id="accountEmail">student@example.com</p>
+                    <span class="account-tag">Student Account</span>
+                </div>
+
+                <div class="glass account-summary">
+                    <div><small>USERNAME</small><strong id="accountUsername">-</strong></div>
+                    <div><small>ENROLLMENT STATUS</small><strong id="accountStatus">Not submitted</strong></div>
+                    <div><small>SELECTED PROGRAM</small><strong id="accountProgram">Not selected</strong></div>
+                    <div><small>DATE SUBMITTED</small><strong id="accountDate">-</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="portal-page hidden" id="contactPage">
+            <div class="page-heading">
+                <p class="eyebrow">WE ARE HERE TO HELP</p>
+                <h1>Contact Us</h1>
+                <p>Send an inquiry or visit the official college website.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="glass contact-info-card">
+                    <img src="city college logo.png" alt="CCSJDM Logo">
+                    <h2>City College of San Jose del Monte</h2>
+                    <p>For official admissions schedules, requirements, and contact information, check the college's official channels.</p>
+                    <a href="https://info.ccsjdm.com/" target="_blank" rel="noopener" class="btn primary">Official Website ↗</a>
+                </div>
+
+                <form class="glass contact-form" id="contactForm">
+                    <label>Your Name<input id="contactName" required></label>
+                    <label>Email Address<input id="contactEmail" type="email" required></label>
+                    <label>Subject<input id="contactSubject" required></label>
+                    <label>Message<textarea id="contactMessage" rows="5" required></textarea></label>
+                    <button class="btn primary" type="submit">Prepare Email</button>
+                    <small>This opens your email application.</small>
+                </form>
+            </div>
+        </section>
+
+        <footer class="portal-footer">
+            © 2026 City College of San Jose del Monte
+            <span>Student Portal Project</span>
+        </footer>
+    </div>
+</div>
+
+<!-- WELCOME POPUP -->
+<div class="welcome-modal hidden" id="welcomeModal" role="dialog" aria-modal="true">
+    <div class="glass welcome-card">
+        <img src="city college logo.png" alt="CCSJDM Logo">
+        <p class="eyebrow">CITY COLLEGE OF SAN JOSE DEL MONTE</p>
+        <h2 id="welcomeTitle">Welcome to CCSJDM!</h2>
+        <p id="welcomeMessage">Your information has been saved.</p>
+        <button class="btn primary full" id="welcomeOkBtn" type="button">OK</button>
+    </div>
+</div>
+
+</body>
+</html>
